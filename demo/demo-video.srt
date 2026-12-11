@@ -1,0 +1,84 @@
+1
+00:00:00,250 --> 00:00:06,173
+TailBench — Survivorship-Bias-Free Solana Long-Tail DEX Backtester.
+Are the numbers right, and is the risk handled?
+
+2
+00:00:06,313 --> 00:00:16,784
+Naive survivor-only backtests look profitable until dead pools, Jupiter slippage,
+and Solana fees hit 30 real pools (10/10/10) at Slot #476,993,654.
+
+3
+00:00:17,134 --> 00:00:29,211
+Three-stage additive waterfall: New Pool Sniper collapses from +4.81% naive
+to -5.72% bias-free to -37.16% net Solana (-41.98 pp illusion gap).
+
+4
+00:00:29,351 --> 00:00:39,798
+Liquidity-Gated Quality finishes -0.75% net — beating SOL B&H (-9.88%)
+by +9.13 pp with zero dead-pool hits and an 8.3x smaller illusion gap.
+
+5
+00:00:40,148 --> 00:00:50,412
+Survivorship Studio: KPI deltas, 3-stage equity curves, and live controls.
+Momentum Breakout drops from +3.21% naive to -5.19% net Solana.
+
+6
+00:00:50,552 --> 00:01:00,973
+Pinned Assumptions Ledger: $1K ticket, Jupiter empirical slippage, venue LP
+fees, Solana p95 fee ($0.0422/RT), and close[t] -> open[t+1] fills.
+
+7
+00:01:01,323 --> 00:01:13,675
+30 real Solana pools via GeckoTerminal: 10 Active (SPCXx/USDC), 10 Volatile
+RWAs (BRK.Bx, GLDx), and 10 Dead (-88.5% to -92.9%, $1.48K-$2.66K reserves).
+
+8
+00:01:13,815 --> 00:01:21,808
+Real executed Pixel/SOL Pool Sniper trade takes a 3,403 bps HAIRCUT exit,
+proving dead pools stay inside the backtest rather than vanishing.
+
+9
+00:01:22,158 --> 00:01:35,651
+Live Jupiter Lite v1 ($100->$10K) vs x*y=k: Pixel jumps 4.49% -> 82.71%,
+while ZOTH flags a live 100.00% honeypot despite $128K reported reserve.
+
+10
+00:01:35,791 --> 00:01:47,817
+Live Solana Mainnet RPC getRecentPrioritizationFees (150 slots):
+p50 16.6K, p95 1.30M, and max 508.5M uL/CU MEV spike.
+
+11
+00:01:48,167 --> 00:01:53,135
+Empirical Jupiter slippage vs. Capacity Cliff ($100 to $25,000 tickets):
+real route impact overwhelms thin long-tail reserves.
+
+12
+00:01:53,275 --> 00:02:04,252
+At $25K tickets, New Pool Sniper crashes to -88.6% and SOL Relative Rotation
+to -80.2%, while Liquidity-Gated Quality holds -0.5% across the curve.
+
+13
+00:02:04,602 --> 00:02:11,408
+Interactive 5-Strategy Matrix & Risk Table: Sharpe, Sortino, Max DD,
+Dead Hits, and Trapped Exits alongside the live capacity cliff.
+
+14
+00:02:11,548 --> 00:02:15,868
+One-click Auditable CSV Export embeds the complete AssumptionsLedger
+comment header directly above every strategy row.
+
+15
+00:02:16,218 --> 00:02:24,379
+Full Institutional Light Mode & responsive Quant Desk ergonomics:
+identical assumption transparency and CoinGecko/GeckoTerminal attribution.
+
+16
+00:02:24,729 --> 00:02:35,340
+Zero-key reproducible & MIT Open Source: pip install -e '.[dev]', 18/18
+pytest pass (no-lookahead invariance), 30/30 Mainnet pools at Slot #476,993,654.
+
+17
+00:02:35,480 --> 00:02:41,411
+Data provided by CoinGecko (coingecko.com/en/api)
+On-chain data provided by GeckoTerminal (geckoterminal.com)
